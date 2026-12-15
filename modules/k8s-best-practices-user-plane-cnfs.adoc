@@ -17,6 +17,11 @@ For Mellanox devices, those capabilities are requested if the application needs 
 
 As `CAP_IPC_LOCK` is mandatory for allocating hugepage memory, this capability is granted to DPDK-based applications. Additionally, if the workload is latency-sensitive and needs the determinacy provided by the real-time kernel, the `CAP_SYS_NICE` is also required.
 
+[NOTE]
+====
+Some DPDK workloads need to run with `runAsUser: 0` inside the container so they can update network-namespaced sysctls from within the pod. For the narrow user-namespace exception to `access-control-security-context-non-root-user-id-check`, including all required conditions, see xref:k8s-best-practices-cnf-security[Workload security].
+====
+
 Here is an example pod manifest of a DPDK application:
 
 [source,yaml]
