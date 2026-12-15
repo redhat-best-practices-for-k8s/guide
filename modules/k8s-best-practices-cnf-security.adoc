@@ -23,6 +23,18 @@ See test case link:https://github.com/test-network-function/cnf-certification-te
 **Impacts and Risks of Non-Compliance:** Running containers as root increases the blast radius of security vulnerabilities and can lead to full host compromise if containers are breached.
 ====
 
+[NOTE]
+====
+The `access-control-security-context-non-root-user-id-check` test has a narrow exception for certain DPDK workloads that must update network-namespaced sysctls from within the pod while still remaining constrained by a Linux user namespace. This exception applies only when all of the following are true:
+
+* `hostUsers: false`
+* `runAsUser: 0`
+* `procMount: Unmasked`
+* `NET_ADMIN` capability is present
+
+If any one of these conditions is not met, the workload still fails the non-root user ID check.
+====
+
 .Workload requirement
 [IMPORTANT]
 ====
